@@ -16,6 +16,10 @@ jobs:
           mkdir -p src-project
           tar xzf forma-src.tar.gz -C src-project
 
+      - name: Apply patch
+        run: |
+          if [ -f forma-patch.tar.gz ]; then tar xzf forma-patch.tar.gz -C src-project; fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
